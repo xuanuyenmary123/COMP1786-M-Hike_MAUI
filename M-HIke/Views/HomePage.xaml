@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="M_HIke.Views.HomePage"
+    Title="M-Hike">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Reset DB" Clicked="ResetDb_Clicked" Priority="0" Order="Primary" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto, *" Padding="20">
+
+        <Button
+            Grid.Row="0"
+            x:Name="btnAdd"
+            Text="+ ADD NEW HIKE"
+            FontAttributes="Bold"
+            HeightRequest="50"
+            Margin="0,0,0,20"
+            Clicked="btnAdd_Clicked"/>
+
+        <CollectionView
+            Grid.Row="1"
+            x:Name="cvHikes"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardView}">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <!-- Left: Info -->
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
+                                <Label FontSize="18" FontAttributes="Bold" Text="{Binding Name}"/>
+                                <Label Text="{Binding Location}" FontSize="14" TextColor="{StaticResource Gray500}"/>
+
+                                <HorizontalStackLayout Spacing="10" Margin="0,5,0,0">
+                                    <Label Text="{Binding Length, StringFormat='{0} km'}" FontSize="12"/>
+
+                                    <Border Style="{StaticResource DifficultyBadge}">
+                                        <Label Text="{Binding Difficulty}" FontSize="10" TextColor="{StaticResource Gray500}"/>
+                                    </Border>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                            <!-- Right: Actions -->
+                            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                <Button
+                                    Text="Edit"
+                                    FontSize="12"
+                                    HeightRequest="36"
+                                    Padding="10,0"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Clicked="OnEditClicked"/>
+
+                                <Button
+                                    Text="Delete"
+                                    FontSize="12"
+                                    HeightRequest="36"
+                                    Padding="10,0"
+                                    TextColor="#C62828"
+                                    BorderColor="#FFEBEE"
+                                    BackgroundColor="Transparent"
+                                    Clicked="OnDeleteClicked"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,63 @@
+## Visual Studio / MSBuild
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.cache
+*.db-shm
+*.db-wal
+
+## NuGet
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+
+## .NET Core / MAUI
+artifacts/
+publish/
+.config/dotnet-tools.json
+
+## MAUI / Mobile Specific
+# Android
+*.apk
+*.ap_
+*.dex
+*.aab
+
+# iOS / Mac Catalyst
+DerivedData/
+*.app
+*.ipa
+*.ext.appex
+*.dSYM/
+
+# Windows (WinUI)
+AppPackages/
+BundleArtifacts/
+_pkginfo.txt
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+
+## IDEs
+# JetBrains Rider / Android Studio
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+## OS Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## Local settings / Secrets
+local.settings.json
+secrets.json
+*.local

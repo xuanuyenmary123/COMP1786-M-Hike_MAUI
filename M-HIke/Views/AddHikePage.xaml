@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="M_HIke.Views.AddHikePage"
+    Title="Add Hike">
+
+    <Grid>
+        <!-- Main Content -->
+        <ScrollView x:Name="mainScroll">
+            <VerticalStackLayout Padding="20" Spacing="10">
+                <Label
+                    Text="Create New Hike"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    Margin="0,0,0,20"/>
+
+                <Label Text="Hike Name *" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Entry x:Name="txtName" Placeholder="e.g. Mountain Trail" Style="{StaticResource EntryStyle}"/>
+
+                <Label Text="Location *" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Entry x:Name="txtLocation" Placeholder="e.g. Da Lat" Style="{StaticResource EntryStyle}"/>
+
+                <Label Text="Date *" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <DatePicker x:Name="dpDate" Margin="0,0,0,15"/>
+
+                <Grid ColumnDefinitions="*, Auto" Margin="0,0,0,15">
+                    <Label Text="Parking Available" VerticalOptions="Center" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                    <Switch x:Name="swParking" Grid.Column="1"/>
+                </Grid>
+
+                <Label Text="Length (km) *" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Entry x:Name="txtLength" Placeholder="0.0" Keyboard="Numeric" Style="{StaticResource EntryStyle}"/>
+
+                <Label Text="Difficulty *" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Picker x:Name="pkDifficulty" Title="Select Difficulty" Margin="0,0,0,15">
+                    <Picker.Items>
+                        <x:String>Easy</x:String>
+                        <x:String>Medium</x:String>
+                        <x:String>Hard</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Text="Estimated Duration" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Entry x:Name="txtDuration" Placeholder="e.g. 3 hours" Style="{StaticResource EntryStyle}"/>
+
+                <Label Text="Weather" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Entry x:Name="txtWeather" Placeholder="e.g. Sunny" Style="{StaticResource EntryStyle}"/>
+
+                <Label Text="Description" FontSize="13" TextColor="{StaticResource Gray500}"/>
+                <Editor x:Name="txtDescription" Placeholder="Additional notes..." HeightRequest="80" Margin="0,0,0,25"/>
+
+                <Button
+                    Text="SAVE HIKE"
+                    HeightRequest="50"
+                    Clicked="Save_Clicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Custom Confirmation Popup Overlay -->
+        <Grid x:Name="popupOverlay" IsVisible="False" BackgroundColor="#60000000">
+            <Frame
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                WidthRequest="300"
+                Padding="24"
+                CornerRadius="8"
+                HasShadow="False"
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1f1f1f}">
+
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Confirm Details" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                    <Label x:Name="lblSummary" FontSize="14" LineBreakMode="WordWrap" TextColor="{StaticResource Gray600}"/>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+                        <Button
+                            Grid.Column="0"
+                            Text="CANCEL"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="CancelPopup_Clicked"/>
+
+                        <Button
+                            Grid.Column="1"
+                            Text="CONFIRM"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            Clicked="ConfirmSave_Clicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
+
+</ContentPage>
